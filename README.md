@@ -1,28 +1,17 @@
-# Forgetfulino Arduino IDE 2.x Extension (WIP)
+# Forgetfulino Arduino IDE 2.x Extension
 
-This folder contains a **VS Code extension** intended to run inside **Arduino IDE 2.x** (which supports VS Code-style extensions).
+This repository contains the **source code and build project** for the Forgetfulino Arduino IDE 2.x extension.
 
-## Goals
+- The **Arduino library** (installed via Library Manager) lives here:  
+  `https://github.com/IamTheVector/Forgetfulino`
+- The **compiled VSIX** that end‑users install is shipped inside that library, under:  
+  `libraries/Forgetfulino/extensions/forgetfulino-arduino-ide-extension-<version>.vsix`
 
-- **Zero/near-zero user effort**: headers are generated automatically when saving sketch files.
-- **Cross-platform**: Windows / macOS / Linux.
-
-## Current state (MVP)
-
-- Command: **Forgetfulino: Generate headers**
-- Optional auto-generate on save for `.ino`, `.cpp`, `.c`
-- Auto-detects sketch folder via Arduino IDE context (`sketchPath`) when available
-- Auto-detects library path as `<sketchbook>/libraries/Forgetfulino` when available
-
-## Settings
-
-- `forgetfulino.autoGenerateOnSave` (default `true`)
-- `forgetfulino.libraryRoot` (optional override)
-- `forgetfulino.pythonCommand` (optional override)
+Use this repo if you want to **modify or rebuild** the extension.
 
 ## Development
 
-From `extension/`:
+From the repository root:
 
 ```bash
 npm install
@@ -31,15 +20,15 @@ npm run compile
 
 ## Package as VSIX
 
-From `extension/`:
+From the repository root:
 
 ```bash
 npm run package
 ```
 
-This will produce a `.vsix` file in the `extension/` folder.
+This will produce a `.vsix` file in the repository folder.
 
-## Install into Arduino IDE 2.x (manual, user-level)
+## Install into Arduino IDE 2.x (manual, developer-level)
 
 Arduino IDE 2.x can load VS Code extensions from your home directory.
 
@@ -53,4 +42,13 @@ Steps:
 3. Restart Arduino IDE.
 
 If your Arduino IDE build does not load from `extensions/`, try `~/.arduinoIDE/plugins` instead.
+
+## Install from the Forgetfulino library package (user-level)
+
+If you are just **using** Forgetfulino, you don't need this repo:
+
+1. Install the **Forgetfulino** library from Library Manager, or from:  
+   `https://github.com/IamTheVector/Forgetfulino`
+2. Inside that library folder you will find the packaged VSIX under `extensions/`.  
+   Copy that file into your `.arduinoIDE/extensions/` folder and restart Arduino IDE.
 
